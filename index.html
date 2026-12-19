@@ -1,13 +1,76 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product verification · Veldt Consumer Products</title>
+<title>Product verification | Veldt Consumer Products</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173e39;font:16px/1.5 system-ui,sans-serif}header,footer{display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;background:#123d37;color:#fffdf4}header{border-bottom:4px solid #b4e1bd}strong{font:700 25px Georgia;letter-spacing:.12em}small{font:11px monospace;letter-spacing:.1em}main{text-align:center;margin:clamp(26px,6vh,72px) auto;width:min(91%,500px)}h1{font:normal clamp(32px,8vw,44px)/1.1 Georgia;margin:14px 0}p{margin:10px auto 24px;max-width:350px}b{color:#206449;font: bold 12px monospace;letter-spacing:.12em}figure{background:#102c29;margin:auto;width:min(100%,355px);padding:10px;border-radius:5px;box-shadow:0 12px 30px #173e3924}img{display:block;width:100%;height:auto;color:white}figcaption{padding:5px 0 13px;color:#fff;font-size:14px}footer{justify-content:center;background:transparent;color:#426961;font:italic 16px Georgia;text-align:center}body{min-height:100svh;display:flex;flex-direction:column}footer{margin-top:auto}
 </style>
 <header><strong>VELDT</strong><small>CONSUMER PRODUCTS</small></header>
-<main><b>✓ &nbsp; AUTHENTICITY CONFIRMED</b>
+<main><b>&#10003; &nbsp; AUTHENTICITY CONFIRMED</b>
 <h1>Genuine Veldt product</h1>
 <p>Thank you for verifying your product. Please enjoy this personal message from management.</p>
 <figure><figcaption><small>OFFICE OF THE DIRECTOR &nbsp; / &nbsp; 004</small></figcaption>
 <img src="Greetings00000008.gif" alt="A baby hyena delivers a one-finger salute on behalf of Veldt."></figure>
-</main><footer>Security. Comfort. A Brighter Tomorrow.</footer></html>
+</main><footer>Security. Comfort. A Brighter Tomorrow.</footer><style>
+body{position:relative;isolation:isolate}
+header{position:relative;z-index:2}
+header>*{position:relative;z-index:3}
+main,footer{position:relative;z-index:1}
+.vines{position:absolute;top:54px;width:min(34vw,calc((100vw - 460px)/2),550px);pointer-events:none;overflow:visible}
+#west{left:0}#east{right:0;transform:scaleX(-1);top:auto;bottom:3%}
+#seal{position:absolute;width:clamp(190px,36vw,560px);height:100px;left:50%;top:0;transform:translateX(-50%);z-index:1;pointer-events:none}
+.sway{transform-origin:left center;animation:reach 9s ease-in-out infinite alternate}
+#east .sway{animation-delay:-5s}
+@keyframes reach{to{transform:scale(.963,1.016) skewY(1deg)}}
+@media(max-width:780px){.vines{width:15vw}#east{bottom:0}#west{top:55px}main{margin-top:56px}h1{max-width:78%;margin:14px auto}p{max-width:78%}figure{width:min(93%,355px)}footer{padding:36px 16%}header small{font-size:9px}#seal{width:180px;top:19px}}
+@media(max-width:540px){.vines{width:11vw}#east{bottom:0}header{padding:15px 5vw 24px}header strong{font-size:21px}#seal{top:18px;width:170px}main{margin-bottom:8px}footer{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="flesh" x2="1" y2=".5"><stop stop-color="#130816"/><stop offset=".43" stop-color="#48112d"/><stop offset=".75" stop-color="#200b22"/><stop offset="1" stop-color="#9b1354"/></linearGradient>
+<radialGradient id="iris"><stop stop-color="#fff1fc"/><stop offset=".18" stop-color="#ff76b5"/><stop offset=".54" stop-color="#df005f"/><stop offset="1" stop-color="#35061d"/></radialGradient>
+<g id="eye"><path d="M-39 0Q-3 -37 39 0Q0 36 -39 0" fill="#170815" stroke="#a01750" stroke-width="2"/>
+<circle r="16" fill="url(#iris)"/><path fill="#27051c" d="M0 -16L2 -2 15 0 2 2 0 16 -2 2 -15 0 -2 -2Z"/><circle cx="-6" cy="-6" r="2" fill="white"/></g>
+</defs></svg>
+<svg class="vines" id="west" viewBox="0 0 460 660" aria-hidden="true"></svg>
+<svg class="vines" id="east" viewBox="0 0 460 660" aria-hidden="true"></svg>
+<script>
+const ns='http://www.w3.org/2000/svg'
+function el(parent,name,attrs){let e=document.createElementNS(ns,name);for(let k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e}
+function vine(root,d,w){
+ let p=el(root,'path',{d,fill:'none'}),len=p.getTotalLength(),arr=[]
+ for(let i=0;i<=180;i++){
+ let t=i/180,s=t*len,a=p.getPointAtLength(s),b=p.getPointAtLength(s+.6),r=Math.atan2(b.y-a.y,b.x-a.x),h=w*Math.pow(1-t,1.12)*(1+.08*Math.sin(t*24))
+ arr.push(k=>[(a.x-k*h*Math.sin(r)).toFixed(1),(a.y+k*h*Math.cos(r)).toFixed(1)].join(','))}
+ p.remove()
+ function stripe(a,b,fill,start=0,end=181){let pts=arr.slice(start,end);el(root,'polygon',{points:pts.map(f=>f(a)).concat(pts.reverse().map(f=>f(b))).join(' '),fill})}
+ stripe(-1,1,'#180914');stripe(-.92,.73,'url(#flesh)');stripe(-.86,-.74,'#d7206c');stripe(.21,.36,'#6c1544');stripe(-.67,-.57,'#ff75ad',32,79);stripe(.6,.65,'#fa3886',70,165)
+}
+function side(id,flip){
+ let g=el(document.getElementById(id),'g',{class:'sway'})
+ let paths=[
+ ['M-50 46C97 4 95 184 223 133S310 36 414 71',12],
+ ['M-45 0C151 16 52 195 232 210S373 378 301 334C273 317 298 295 311 311',36],
+ ['M-30 115C105 126 21 325 126 376S260 410 260 510',26],
+ ['M-34 335C110 432 22 531 140 604Q206 648 231 596',16],
+ ['M-52 526C63 516 74 382 30 305S12 128 147 166C262 210 273 100 342 129',19],
+ ['M-30 227C54 193 56 282 147 298S240 250 210 246Q188 249 199 262',9],
+ ['M75 381C176 375 86 500 204 506Q266 508 247 566',6],
+ ['M-18 456Q95 474 48 642',7],
+ ['M148 187C292 244 385 158 448 246',5]]
+ if(flip)g.setAttribute('transform','translate(0 660) scale(1 -1)')
+ for(let [d,w] of paths)vine(g,d,w)
+ el(g,'use',{href:'#eye',transform:'translate(69 187) rotate(62) scale(.85)'})
+ for(let [x,y,r] of [[158,339,5],[175,347,2],[268,152,4],[279,141,2],[91,505,4],[315,246,3],[118,88,3]])el(g,'ellipse',{cx:x,cy:y,rx:r,ry:r*1.7,fill:'#990d50',transform:'rotate(33 '+x+' '+y+')'})
+}
+side('west',false);side('east',false)
+let east=document.querySelector('#east');east.style.transform='scale(-1,-1)'
+let seal=el(document.querySelector('header'),'svg',{id:'seal',viewBox:'0 0 540 100','aria-hidden':'true'})
+for(let flip of [false,true]){
+ let g=el(seal,'g',{transform:flip?'translate(540 0) scale(-1 1)':''})
+ vine(g,'M275 58C195 98 170 8 91 45S47 77 0 56',12)
+ vine(g,'M282 59C211 13 160 99 106 69Q84 53 66 77',9)
+ vine(g,'M269 63Q216 109 174 72T112 57',5)
+}
+el(seal,'use',{href:'#eye',transform:'translate(270 58) scale(1.28)'})
+</script>
+</html>
